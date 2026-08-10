@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+  </head>
+  <body>
+    <main>
+      <h1>Todo App</h1>
+      <section>
+        <label for="new-todo">New todo</label>
+        <input id="new-todo" type="text" placeholder="Enter a task" />
+        <button id="add-todo" type="button">Add</button>
+      </section>
+      <ul id="todo-list"></ul>
+    </main>
+
+    <script>
+      const input = document.getElementById('new-todo');
+      const button = document.getElementById('add-todo');
+      const list = document.getElementById('todo-list');
+
+      function createTodoItem(text) {
+        const item = document.createElement('li');
+        const span = document.createElement('span');
+        const removeButton = document.createElement('button');
+
+        span.textContent = text;
+        removeButton.textContent = 'Delete';
+        removeButton.type = 'button';
+        removeButton.className = 'delete-todo';
+
+        removeButton.addEventListener('click', () => item.remove());
+        item.appendChild(span);
+        item.appendChild(removeButton);
+        return item;
+      }
+
+      function addTodo() {
+        if (!input.value.trim()) return;
+        const item = createTodoItem(input.value.trim());
+        list.appendChild(item);
+        input.value = '';
+        input.focus();
+      }
+
+      button.addEventListener('click', addTodo);
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') addTodo();
+      });
+    </script>
+  </body>
+</html>
